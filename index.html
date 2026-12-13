@@ -14,7 +14,7 @@
 <style>
 /* Plan: macOS desktop as a portfolio. Wallpaper = Sahit's cutout over a giant faint wordmark.
    Desktop folders open Finder; Dock opens Photos (gallery), Notes (about + CV), Mail, Instagram.
-   Under 760px it becomes an iPhone home screen and every window opens full screen. */
+   Up to 760px it becomes an iPhone home screen, 761-1199px an iPad home screen; apps open full screen. */
 :root{
   --ds:56px;
   --sf: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -156,6 +156,7 @@ img{max-width:100%}
 .lights:hover button svg{opacity:1}
 .bar .title{flex:1;text-align:center;font-size:13.5px;font-weight:600;margin-right:52px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .back{display:none}
+.scrim{display:none}
 .body{flex:1;min-height:0;display:flex}
 .side{width:190px;flex-shrink:0;background:var(--side);border-right:1px solid var(--line);padding:12px 10px;overflow:auto;display:flex;flex-direction:column;gap:2px}
 .side h4{margin:10px 8px 4px;font-size:11px;font-weight:600;color:var(--sub)}
@@ -348,7 +349,10 @@ img{max-width:100%}
 
 /* ---------- phone home screen ---------- */
 .home{display:none}
-@media (max-width:760px){
+.ios-status,.island,.pagedots,.tabbar,.homebar,.dock .badge{display:none}
+.frow .fi{display:flex;flex-direction:column;gap:5px;min-width:0}
+.frow .fi > span{display:none}
+@media (max-width:1199px){
   body{overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:52px 16px calc(120px + env(safe-area-inset-bottom));min-height:100%}
   .wall{background:linear-gradient(180deg,#F4F4F6 0%,#E7E8EC 55%,#DCDEE3 100%)}
   :root[data-mode="dark"] .wall{background:linear-gradient(180deg,#1C1C1F 0%,#121214 100%)}
@@ -364,7 +368,6 @@ img{max-width:100%}
   .desk{display:none}
   .widget{position:relative;left:auto!important;top:auto!important;width:auto!important;margin:0;padding:14px;border-radius:22px;background:var(--glass-strong);box-shadow:0 6px 24px rgba(0,0,0,.07);z-index:5}
   #wProfile{order:1}
-  #wProfile .rows{display:none}
   #wProfile .top{gap:14px}
   #wProfile .avatar{width:64px;height:64px}
   #wProfile h2{font-size:19px}
@@ -394,22 +397,16 @@ img{max-width:100%}
   .win.dlg{top:28%!important;left:16px!important;width:calc(100% - 32px)!important;height:auto!important;border-radius:16px}
   .win.dlg .back{display:none}
   .win.dlg .bar .title{margin-right:0}
-  .iprev{grid-template-columns:1fr}
   .bar{height:54px;padding-top:4px}
   .bar .back{display:flex;align-items:center;gap:4px;color:var(--blue);font-size:16px;cursor:pointer}
   .bar .title{margin-right:60px}
-  .side{display:none}
-  .notes .side{display:flex;width:100%;border-right:0}
-  .notes .body.reading .side{display:none}
-  .notes .body:not(.reading) .main{display:none}
   .main{padding:18px 16px 40px}
   .tool{flex-direction:column}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .about{justify-content:flex-start;padding-top:40px}
 }
 
-/* ================= iPhone home screen ================= */
-@media (max-width:760px){
+/* ================= iOS home screen (iPhone + iPad share this) ================= */
+@media (max-width:1199px){
   body{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense;column-gap:14px;row-gap:22px;align-content:start;padding:max(18px,env(safe-area-inset-top)) 20px calc(130px + env(safe-area-inset-bottom))}
   .menubar{display:none}
   .wall{background:linear-gradient(180deg,#3A3A3F 0%,#1C1C1F 60%,#0F0F11 100%)}
@@ -417,26 +414,9 @@ img{max-width:100%}
   .wall::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.45))}
   .widget{border-radius:24px;padding:14px;background:rgba(255,255,255,.78);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);border:0;box-shadow:0 8px 30px rgba(0,0,0,.25);color:#1D1D1F;--ink:#1D1D1F;--sub:#6E6E73}
   :root[data-mode="dark"] .widget{background:rgba(44,44,48,.72);color:#F5F5F7;--ink:#F5F5F7;--sub:#A1A1A6}
-  #wProfile{grid-column:1 / -1;order:1}
-  #wProfile .avatar{width:58px;height:58px}
-  #wProfile h2{font-size:18px}
-  #wProfile p{font-size:13.5px}
-  .wavail{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);margin-top:3px}
-  .wavail b{width:7px;height:7px;border-radius:50%;background:#28C840}
-  #wProfile .act .btn{padding:9px 10px;border-radius:12px}
-  #wClock{grid-column:span 2;order:2;align-self:stretch;padding:12px 14px;gap:6px;justify-content:space-between}
-  #wClock .head span:last-child,#wClock .pitch,#wClock #wc2{display:none}
-  #wClock .row{display:flex;flex-direction:column;gap:8px}
-  #wClock .wc,#wClock .wc.night{background:transparent;color:inherit;border:0;padding:0;display:flex;flex-direction:column;gap:0}
-  #wClock .wc b{font-size:12.5px;color:var(--sub);font-weight:600}
-  #wClock .wc .hm{font-size:24px;font-weight:600;letter-spacing:-.02em}
-  #wClock .wc .ss{font-size:12px}
-  #wClock .wc small.off{display:none}
-  #wClock .wc small.ap{font-size:11px;opacity:.7}
   .home{display:contents}
   .happ{order:5;position:relative;z-index:5;color:#FFFFFF;text-shadow:0 1px 3px rgba(0,0,0,.55);font-size:11.5px;gap:5px}
   :root[data-mode="dark"] .happ{text-shadow:0 1px 3px rgba(0,0,0,.55)}
-  .happ[data-open="finder"],.happ[data-open="about"],.happ[data-note="cv"],#homeLI{order:3}
   .happ img,.happ .sv{width:62px;height:62px;border-radius:15px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
   .happ .sv svg{width:62px;height:62px}
   .happ .cvic{background:#FFFFFF}
@@ -455,6 +435,159 @@ img{max-width:100%}
   .bar .back{font-size:17px;gap:2px}
   .bar .title{font-size:17px;font-weight:600}
   .main h3{font-size:30px;letter-spacing:-.02em}
+  /* About fills the screen instead of hugging the top */
+  .about{justify-content:center;padding:0 24px 12vh;gap:12px}
+  .about .pic{width:132px;height:132px}
+  /* Settings: drag-to-arrange only exists on desktop */
+  .deskset{display:none}
+  /* dialogs: dim the screen behind (tap to dismiss) and show a close button */
+  .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);pointer-events:auto;animation:scrimin .2s ease-out}
+  @keyframes scrimin{from{opacity:0}}
+  .win.dlg .bar{position:relative}
+  .win.dlg .lights{display:flex;position:absolute;right:8px;top:50%;transform:translateY(-50%)}
+  .win.dlg .lights .m,.win.dlg .lights .z{display:none}
+  .win.dlg .lights .c{width:30px;height:30px;background:rgba(255,255,255,.14);color:#F5F5F7}
+  .win.dlg .lights .c svg{opacity:1;width:12px;height:12px}
+  /* icons: most PNGs carry ~10% transparent padding; enlarge them so the artwork
+     matches the full-bleed Work / About / CV icons, and shadow the artwork, not the box */
+  .happ img,.dock .item img{box-shadow:none;border-radius:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+  .happ .sv{box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  .happ img:not([src*="finder"]),.dock .item img:not([src*="finder"]):not([src*="instagram"]){width:77px;height:77px;margin:-7.5px}
+  .dock .item img[src*="instagram"]{width:68px;height:68px;margin:-3px}
+}
+
+/* ================= iOS chrome: status bar, home bar, page dots (touch sizes) ================= */
+@media (max-width:1199px){
+  :root{--sb:50px}
+  body{padding-top:calc(var(--sb) + 10px)}
+  .ios-status{display:flex;position:fixed;top:0;left:0;right:0;height:calc(var(--sb) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 32px 0 40px;align-items:center;justify-content:space-between;color:#fff;font-size:16px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;z-index:9300;pointer-events:none;transition:color .2s}
+  .ios-status .l{display:flex;gap:8px;align-items:center}
+  .ios-status .ic{display:flex;gap:6px;align-items:center}
+  .ios-status svg{display:block}
+  .ios-status .d,.ios-status .pct{display:none}
+  body.app-open .ios-status{color:#000}
+  :root[data-mode="dark"] body.app-open .ios-status{color:#fff}
+  .homebar{display:block;position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom) / 3);transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:rgba(255,255,255,.85);z-index:9300;cursor:pointer;touch-action:none}
+  .homebar::before{content:"";position:absolute;inset:-16px -24px}
+  body.app-open .homebar{background:rgba(0,0,0,.8)}
+  :root[data-mode="dark"] body.app-open .homebar{background:rgba(255,255,255,.8)}
+  .pagedots{display:flex;position:fixed;left:0;right:0;bottom:calc(124px + env(safe-area-inset-bottom));justify-content:center;gap:8px;z-index:6;pointer-events:none}
+  .pagedots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}
+  .pagedots i:first-child{background:#fff}
+  .dock{bottom:calc(24px + env(safe-area-inset-bottom))}
+  .dock .badge{display:flex;position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;padding:0 6px;align-items:center;justify-content:center;background:#FF3B30;color:#fff;font-size:13px;font-weight:600;z-index:2}
+  .win:not(.dlg){padding-top:calc(var(--sb) + env(safe-area-inset-top))}
+  .win:not(.dlg) .bar{padding-top:0}
+  .tabswitch .win{animation:none!important}
+}
+
+/* ================= iPhone only ================= */
+@media (max-width:760px){
+  #wProfile .rows{display:none}
+  .iprev{grid-template-columns:1fr}
+  .side{display:none}
+  .notes .side{display:flex;width:100%;border-right:0}
+  .notes .body.reading .side{display:none}
+  .notes .body:not(.reading) .main{display:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #wProfile{grid-column:1 / -1;order:1}
+  #wProfile .avatar{width:58px;height:58px}
+  #wProfile h2{font-size:18px}
+  #wProfile p{font-size:13.5px}
+  .wavail{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);margin-top:3px}
+  .wavail b{width:7px;height:7px;border-radius:50%;background:#28C840}
+  #wProfile .act .btn{padding:9px 10px;border-radius:12px}
+  #wClock{grid-column:span 2;grid-row:span 2;order:2;align-self:stretch;padding:12px 14px;gap:6px;justify-content:space-between}
+  #wClock .head span:last-child,#wClock .pitch,#wClock #wc2{display:none}
+  #wClock .row{display:flex;flex-direction:column;gap:8px}
+  #wClock .wc,#wClock .wc.night{background:transparent;color:inherit;border:0;padding:0;display:flex;flex-direction:column;gap:0}
+  #wClock .wc b{font-size:12.5px;color:var(--sub);font-weight:600}
+  #wClock .wc .hm{font-size:24px;font-weight:600;letter-spacing:-.02em}
+  #wClock .wc .ss{font-size:12px}
+  #wClock .wc small.off{display:none}
+  #wClock .wc small.ap{font-size:11px;opacity:.7}
+  .happ[data-open="finder"],.happ[data-open="about"],.happ[data-note="cv"],#homeLI{order:3}
+  body{row-gap:18px}
+  .frow .fi:nth-child(n+5){display:none}
+  .island{display:block;position:fixed;top:calc(11px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000;z-index:9301;pointer-events:none}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;height:calc(84px + env(safe-area-inset-bottom));padding-top:7px;justify-content:space-around;align-items:flex-start;background:rgba(249,249,249,.94);backdrop-filter:blur(20px) saturate(1.8);-webkit-backdrop-filter:blur(20px) saturate(1.8);border-top:.5px solid rgba(0,0,0,.15);z-index:9250}
+  :root[data-mode="dark"] .tabbar{background:rgba(28,28,30,.94);border-top-color:rgba(255,255,255,.12)}
+  body.app-open .tabbar{display:flex}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px;font-size:10.5px;font-weight:500;color:#8E8E93;cursor:pointer}
+  .tabbar button.on{color:var(--blue)}
+  .tabbar svg{width:26px;height:26px}
+  body.app-open .win:not(.dlg){padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  /* Work and Photos: the sidebar becomes a row of brand filter chips */
+  .win[data-app="finder"] .body,.win[data-app="photos"] .body{flex-direction:column}
+  .win[data-app="finder"] .side,.win[data-app="photos"] .side{display:flex;flex-direction:row;width:auto;gap:8px;padding:4px 16px 10px;background:transparent;border:0;overflow-x:auto;overflow-y:hidden;flex-shrink:0;scrollbar-width:none}
+  .win[data-app="finder"] .side::-webkit-scrollbar,.win[data-app="photos"] .side::-webkit-scrollbar{display:none}
+  .win[data-app="finder"] .side h4,.win[data-app="photos"] .side h4,.win[data-app="finder"] .side svg,.win[data-app="photos"] .side svg{display:none}
+  .win[data-app="finder"] .side button,.win[data-app="photos"] .side button{width:auto;flex:none;white-space:nowrap;padding:7px 14px;border-radius:16px;background:var(--side);font-size:14px}
+  .win[data-app="finder"] .side button.act,.win[data-app="photos"] .side button.act{background:var(--ink);color:var(--win);font-weight:500}
+  .win[data-app="finder"] .main,.win[data-app="photos"] .main{padding-top:6px}
+}
+
+/* ================= iPad (tablets) ================= */
+@media (min-width:761px) and (max-width:1199px){
+  :root{--sb:30px}
+  body{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:clamp(24px,4vw,40px);row-gap:28px;padding:calc(var(--sb) + 22px) clamp(32px,6.5vw,72px) calc(160px + env(safe-area-inset-bottom))}
+  .ios-status{font-size:14px;padding:env(safe-area-inset-top) 26px 0}
+  .ios-status .d,.ios-status .pct{display:inline}
+  .ios-status .d{font-weight:500}
+  .ios-status .pct{font-size:13px;font-weight:500}
+  .ios-status .sig{display:none}
+  .homebar{width:300px}
+  #wProfile{grid-column:1 / span 3;order:1;gap:12px}
+  #wClock{grid-column:4 / span 3;order:1;gap:10px}
+  .feat{grid-column:1 / -1;order:2}
+  .happ{order:3;font-size:13px}
+  #wProfile .avatar{width:72px;height:72px}
+  #wProfile h2{font-size:22px}
+  #wProfile p{font-size:14.5px}
+  #wProfile .act .btn{padding:10px;border-radius:12px}
+  .wavail{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub);margin-top:3px}
+  .wavail b{width:7px;height:7px;border-radius:50%;background:#28C840}
+  .clocks .head{font-size:13px}
+  .wc{background:rgba(0,0,0,.05);border:0}
+  :root[data-mode="dark"] .wc{background:rgba(255,255,255,.08)}
+  .wc .hm{font-size:24px}
+  .clocks .pitch{font-size:13.5px;color:inherit}
+  .frow{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+  .frow .fi > span{display:block;text-align:center;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .happ[data-joke]{display:none}
+  .happ .sv,.happ .sv svg,.happ img[src*="finder"]{width:76px;height:76px;border-radius:18px}
+  .happ img:not([src*="finder"]){width:94px;height:94px;margin:-9px}
+  .pagedots{bottom:calc(140px + env(safe-area-inset-bottom))}
+  .dock{padding:14px 18px;gap:18px;border-radius:30px}
+  .dock .item img{width:66px;height:66px}
+  .dock .item img:not([src*="finder"]):not([src*="instagram"]){width:82px;height:82px;margin:-8px}
+  .dock .item img[src*="instagram"]{width:72px;height:72px;margin:-3px}
+  .dock .item[data-app="ps"],.dock .item[data-app="pr"]{display:flex}
+  .dock > .sep:first-of-type{display:flex;width:1px;margin:8px 2px;cursor:default}
+  .dock > .sep::before{background:rgba(255,255,255,.35)}
+  /* apps: full screen with an iPad sidebar, closed with a round X */
+  .win:not(.dlg) .bar{position:relative;height:52px;border-bottom:0}
+  .bar .back{display:none}
+  .bar .title{margin-right:0;font-size:17px}
+  .win:not(.dlg) .lights{display:flex;position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+  .win .lights .m,.win .lights .z{display:none}
+  .win:not(.dlg) .lights .c{width:32px;height:32px;background:rgba(120,120,128,.16);color:var(--sub)}
+  .win:not(.dlg) .lights .c svg{opacity:1;width:12px;height:12px}
+  .side,.notes .side{width:300px;padding:10px 14px;gap:4px}
+  .side h4{margin:16px 12px 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+  .side button{padding:10px 12px;border-radius:10px;font-size:16px}
+  .side button.act,.notes .side button.act{background:var(--blue);color:#fff}
+  .side button.act svg{color:#fff}
+  .notes .side button.act small,.notes .side button.act em{color:rgba(255,255,255,.8)}
+  .main{padding:20px 28px 48px}
+  .main h3{font-size:34px}
+  .grid,.iprev{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .win.dlg{left:calc(50% - 270px)!important;width:540px!important;top:30%!important}
+}
+/* iPad landscape: shorter screen, so slimmer featured row */
+@media (min-width:761px) and (max-width:1199px) and (orientation:landscape){
+  .frow button{aspect-ratio:1}
+  body{row-gap:22px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -466,6 +599,10 @@ img{max-width:100%}
   <img class="me" src="img/sahit.webp" alt="">
   <div class="frost"></div>
 </div>
+
+<div class="ios-status" aria-hidden="true"><span class="l"><span id="iosTime"></span><span class="d" id="iosDate"></span></span><span class="ic"><svg class="sig" width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .7 10.2 10.2 0 0 0 .8 3.6L2 4.8a8.5 8.5 0 0 1 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.9 6.9 0 0 0 8 4.1a6.9 6.9 0 0 0-4.8 1.9l1.2 1.2c1-.9 2.2-1.4 3.6-1.4Zm0 3.4c.5 0 1 .2 1.3.5L8 11 6.7 9.7c.3-.3.8-.5 1.3-.5Z" fill="currentColor"/></svg><span class="pct">100%</span><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".5"/></svg></span></div>
+<div class="island" aria-hidden="true"></div>
+<div class="pagedots" aria-hidden="true"><i></i><i></i></div>
 
 <header class="menubar">
   <div class="l">
@@ -528,7 +665,7 @@ img{max-width:100%}
   <button class="item desk-only" data-open="finder" data-app="finder"><img src="img/finder.png" alt="Finder"><span class="dot"></span><span class="tip">Finder</span></button>
   <button class="item" data-open="photos" data-app="photos"><img src="img/photos.png" alt="Photos"><span class="dot"></span><span class="tip">Photos</span></button>
   <button class="item" data-open="notes" data-app="notes"><img src="img/notes.png" alt="Notes"><span class="dot"></span><span class="tip">Notes</span></button>
-  <button class="item" data-open="mail" data-app="mail"><img src="img/mail.png" alt="Mail"><span class="dot"></span><span class="tip">Mail</span></button>
+  <button class="item" data-open="mail" data-app="mail"><img src="img/mail.png" alt="Mail"><span class="badge" aria-hidden="true">1</span><span class="dot"></span><span class="tip">Mail</span></button>
   <a class="item" id="dockIG" href="#" target="_blank" rel="noopener"><img src="img/instagram.png" alt="Instagram"><span class="dot"></span><span class="tip">Instagram</span></a>
   <a class="item desk-only" id="dockLI" href="#" target="_blank" rel="noopener"><img src="img/linkedin.png" alt="LinkedIn"><span class="dot"></span><span class="tip">LinkedIn</span></a>
   <button class="item" data-book><img src="img/calendly.png" alt="Calendly"><span class="dot"></span><span class="tip">Book a call</span></button>
@@ -542,6 +679,8 @@ img{max-width:100%}
 </nav>
 
 <div id="windows"></div>
+<nav class="tabbar" aria-label="Sections"><button data-tab="finder"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="3" width="8.5" height="8.5" rx="2" fill="currentColor"/><rect x="14.5" y="3" width="8.5" height="8.5" rx="2" fill="currentColor"/><rect x="3" y="14.5" width="8.5" height="8.5" rx="2" fill="currentColor"/><rect x="14.5" y="14.5" width="8.5" height="8.5" rx="2" fill="currentColor"/></svg><span>Work</span></button><button data-tab="about"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="9" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 23c1.5-5 5-7 9-7s7.5 2 9 7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>About</span></button><button data-tab="cv"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3h10l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12h9M9 16h9" stroke="currentColor" stroke-width="2"/></svg><span>CV</span></button><button data-tab="mail"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="6" width="20" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Contact</span></button></nav>
+<button class="homebar" aria-label="Close app and go to the Home screen"></button>
 
 <div class="boot" id="boot" aria-hidden="true"><div class="bmark">sa<i></i>hit</div><div class="bbar"><b></b></div></div>
 
@@ -573,6 +712,8 @@ img{max-width:100%}
 </div>
 
 <script>
+const TOUCH_MAX = 1199; const isTouch = () => innerWidth <= TOUCH_MAX;
+
 /* ================= EDIT HERE ================= */
 const CONFIG = {
   email: "sahitsai6@gmail.com",
@@ -793,7 +934,7 @@ const wcRow = document.getElementById('wcRow');
 wcRow.innerHTML = ZONES.map((z,i) => `<div class="wc" id="wc${i}"><b>${z.city}</b><div class="t"><span class="hm"></span><span class="ss"></span></div><small class="ap"></small><small class="off"></small></div>`).join('');
 function tick(){
   const now = new Date();
-  document.getElementById('clock').textContent = innerWidth <= 760
+  document.getElementById('clock').textContent = isTouch()
     ? now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/,'')
     : now.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).replace(/,/g,'');
   document.getElementById('ist').textContent = now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}) + ' IST';
@@ -935,7 +1076,7 @@ Budget and deadline:
       const s = encodeURIComponent(win.querySelector('#mSub').value), b = encodeURIComponent(win.querySelector('#mBody').value);
       location.href = `mailto:${CONFIG.email}?subject=${s}&body=${b}`;
     } },
-  about: { title: '', w: 380, h: 470, render: () => `
+  about: { title: '', w: 380, h: 470, titleFor: () => isTouch() ? 'About' : '', render: () => `
     <div class="about"><div class="pic" role="img" aria-label="Sahit"></div>
       <h1>sa<i></i>hit</h1><p class="role">Visual Designer and Video Editor</p>
       <div class="specs"><span>Name</span><span>Sahit Pothala</span><span>Based in</span><span>Visakhapatnam, India</span><span>Role</span><span>Design Executive, Yellow Slate</span><span>Tools</span><span>Premiere Pro, Photoshop, Higgsfield</span><span>Open to</span><span>Freelance edits and design</span></div>
@@ -965,8 +1106,8 @@ Budget and deadline:
       <div class="seg"><button data-mode="light"><span class="sw l"></span>Light</button><button data-mode="dark"><span class="sw d"></span>Dark</button></div>
       <h3>Wallpaper</h3>
       <div class="walls">${[['studio','Studio','radial-gradient(#FAFAFB,#E6E6E9)',1],['night','Night','radial-gradient(#2E2E33,#0E0E10)',1],['minimal','Minimal','radial-gradient(#FAFAFB,#E6E6E9)',0],['signal','Signal','radial-gradient(#F06A5F,#C9281D)',1]].map(([k,n,bg,ph]) => `<button data-wall="${k}"><span class="pv" style="background-image:${ph ? "url(img/sahit.webp)," : ''}${bg};background-size:${ph ? '60% auto,cover' : 'cover'};background-repeat:no-repeat;background-position:center 10%,center"></span>${n}</button>`).join('')}</div>
-      <h3>Desktop</h3><p style="color:var(--sub);font-size:13px;margin:-6px 0 10px">Drag any project or widget anywhere. Your layout is kept in this browser.</p>
-      <button class="btn" style="flex:none;padding:8px 14px;display:inline-block" id="resetDesk">Reset desktop layout</button>
+      <div class="deskset"><h3>Desktop</h3><p style="color:var(--sub);font-size:13px;margin:-6px 0 10px">Drag any project or widget anywhere. Your layout is kept in this browser.</p>
+      <button class="btn" style="flex:none;padding:8px 14px;display:inline-block" id="resetDesk">Reset desktop layout</button></div>
       <p style="color:var(--sub);font-size:13px;margin:18px 0 0">Designed and built by Sahit. Icons belong to their owners. <a href="#" data-open="privacy">Privacy Policy</a> · <a href="#" data-open="terms">Terms</a></p></div>`,
     wire: (win) => { const set = () => win.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('act', b.dataset.mode === (document.documentElement.dataset.mode || 'light')));
       win.querySelector('#resetDesk').onclick = () => { POS = {}; savePos(); location.reload(); };
@@ -1010,7 +1151,43 @@ const open = {}; let z = 10, cascade = 0;
 function fillSvg(root){ root.querySelectorAll('[data-svg]').forEach(el => el.innerHTML = SVG[el.dataset.svg]); }
 function setActive(id){ document.getElementById('activeApp').textContent = id ? (APPS[id].title || 'sa.hit') : 'Finder'; }
 
-function syncDock(){ const apps = new Set(Object.values(open).map(w => w.dataset.app)); document.querySelectorAll('.dock [data-app]').forEach(b => b.classList.toggle('on', apps.has(b.dataset.app))); }
+function syncDock(){ const apps = new Set(Object.values(open).map(w => w.dataset.app)); document.querySelectorAll('.dock [data-app]').forEach(b => b.classList.toggle('on', apps.has(b.dataset.app))); syncIOS(); }
+
+/* ---------- iOS chrome (phones and tablets) ---------- */
+function topApp(){ return [...layer.querySelectorAll('.win:not(.dlg):not(.min)')].sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0] || null; }
+function syncIOS(){
+  const t = topApp();
+  document.body.classList.toggle('app-open', !!t);
+  let tab = null;
+  if (t) {
+    const id = t.dataset.app;
+    if (id === 'finder' || id === 'photos' || id === 'info') tab = 'finder';
+    else if (id === 'about') tab = 'about';
+    else if (id === 'notes') { const n = t.querySelector('.side [data-n].act'); tab = n && n.dataset.n === 'cv' ? 'cv' : 'about'; }
+  }
+  document.querySelectorAll('.tabbar [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+}
+function closeApps(){ layer.querySelectorAll('.win:not(.dlg)').forEach(w => w.querySelector('.c').click()); }
+document.querySelectorAll('.tabbar [data-tab]').forEach(b => b.onclick = () => {
+  const t = b.dataset.tab;
+  if (t === 'mail') { openApp('mail'); return; }
+  document.body.classList.add('tabswitch'); setTimeout(() => document.body.classList.remove('tabswitch'), 400);
+  closeApps();
+  t === 'finder' ? openApp('finder') : openApp('notes', { note: t });
+});
+(() => {
+  const hb = document.querySelector('.homebar'); let y0 = null;
+  const goHome = () => { const t = topApp(); t && t.querySelector('.c').click(); };
+  hb.addEventListener('click', goHome);
+  hb.addEventListener('pointerdown', e => { y0 = e.clientY; hb.setPointerCapture(e.pointerId); });
+  hb.addEventListener('pointerup', e => { if (y0 !== null && y0 - e.clientY > 30) goHome(); y0 = null; });
+  addEventListener('click', () => setTimeout(syncIOS));
+  const tEl = document.getElementById('iosTime'), dEl = document.getElementById('iosDate');
+  const tick = () => { const d = new Date();
+    tEl.textContent = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s?[AP]M/, '');
+    dEl.textContent = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); };
+  tick(); setInterval(tick, 15000);
+})();
 function focusWin(w){ w.style.zIndex = ++z; setActive(w.dataset.app); }
 
 const MAIL_SUBJECT = 'Project enquiry';
@@ -1029,7 +1206,7 @@ function openApp(id, opts = {}){
   let w = open[key];
   if (w){
     if (opts.folder !== undefined && id === 'finder') { const b = w.querySelector(`.side [data-f="${opts.folder||''}"]`); b && b.click(); }
-    if (opts.note && id === 'notes') { const b = w.querySelector(`[data-n="${opts.note}"]`); b && b.click(); }
+    if (opts.note && id === 'notes') { const b = w.querySelector(`[data-n="${opts.note}"]`); b && b.click(); w._deep = true; w._syncBack && w._syncBack(); }
     restoreWin(w); return;
   }
   const a = APPS[id];
@@ -1048,12 +1225,27 @@ function openApp(id, opts = {}){
   setTimeout(() => w.classList.remove('opening'), 200);
   a.wire && a.wire(w); wireWork(w); wireOpeners(w);
   w.addEventListener('pointerdown', () => focusWin(w));
-  const close = () => { const tl = document.querySelector(`.dock [data-min-of="${CSS.escape(key)}"]`); tl && tl.remove(); w.remove(); delete open[key]; syncDock(); setActive(null); };
+  // dialogs get a tap-outside backdrop (shown on phones only, via CSS)
+  let scrim = null;
+  if (a.cls === 'dlg') {
+    scrim = document.createElement('div'); scrim.className = 'scrim';
+    scrim.style.zIndex = (+w.style.zIndex || z) - 1;
+    layer.insertBefore(scrim, w);
+  }
+  const close = () => { const tl = document.querySelector(`.dock [data-min-of="${CSS.escape(key)}"]`); tl && tl.remove(); scrim && scrim.remove(); w.remove(); delete open[key]; syncDock(); setActive(null); };
+  scrim && scrim.addEventListener('click', close);
   w.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', close));
   w.querySelector('.c').onclick = close;
-  w.querySelector('.back').onclick = () => {
-    const body = w.querySelector('.notes .body, .body');
-    if (id === 'notes' && body.classList.contains('reading')) { body.classList.remove('reading'); return; }
+  // Notes opened straight to a note (CV icon, "More Info...") goes back Home;
+  // once the visitor picks a note from the list, Back returns to the list.
+  const back = w.querySelector('.back');
+  const reading = () => id === 'notes' && w.querySelector('.body').classList.contains('reading');
+  w._deep = id === 'notes' && !!opts.note;
+  w._syncBack = () => { const toList = reading() && !w._deep; back.innerHTML = SVG.back + (toList ? 'Notes' : 'Home'); back.setAttribute('aria-label', toList ? 'Back to Notes' : 'Back to Home'); };
+  if (id === 'notes') w.addEventListener('click', e => { if (e.isTrusted && e.target.closest('.side [data-n]')) { w._deep = false; w._syncBack(); } });
+  w._syncBack();
+  back.onclick = () => {
+    if (reading() && !w._deep) { w.querySelector('.body').classList.remove('reading'); w._syncBack(); return; }
     close();
   };
   w.querySelector('.m').onclick = () => minimizeWin(w);
@@ -1097,7 +1289,7 @@ function drag(w){
   const bar = w.querySelector('.bar');
   bar.addEventListener('dblclick', e => { if (!e.target.closest('button')) w.classList.toggle('max'); });
   bar.addEventListener('pointerdown', e => {
-    if (e.target.closest('button') || w.classList.contains('max') || innerWidth <= 760) return;
+    if (e.target.closest('button') || w.classList.contains('max') || isTouch()) return;
     const sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop;
     bar.setPointerCapture(e.pointerId);
     const mv = ev => { w.style.left = Math.min(innerWidth - 80, Math.max(-w.offsetWidth + 120, ev.clientX - sx)) + 'px'; w.style.top = Math.min(innerHeight - 90, Math.max(0, ev.clientY - sy)) + 'px'; };
@@ -1148,14 +1340,14 @@ function clampEl(el, x, y){
   return [Math.max(0, Math.min(innerWidth - el.offsetWidth, x)), Math.max(top, Math.min(innerHeight - 60, y))];
 }
 function restore(el, key){
-  const p = POS[key]; if (!p || innerWidth <= 760) return false;
+  const p = POS[key]; if (!p || isTouch()) return false;
   const [x, y] = clampEl(el, p.x * innerWidth, p.y * innerHeight);
   el.style.left = x + 'px'; el.style.top = y + 'px'; return true;
 }
 function makeDraggable(el, key){
   restore(el, key);
   el.addEventListener('pointerdown', e => {
-    if (innerWidth <= 760 || e.button > 0) return;
+    if (isTouch() || e.button > 0) return;
     if (el.classList.contains('widget') && e.target.closest('button, a')) return;
     const sx = e.clientX, sy = e.clientY, ox = el.offsetLeft, oy = el.offsetTop; let moved = false;
     const mv = ev => {
@@ -1267,7 +1459,7 @@ addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLower
   ];
   const close = () => ctx.classList.remove('show');
   addEventListener('contextmenu', e => {
-    if (innerWidth <= 760 || e.target.closest('.win, .dock, .widget, .menubar, input, textarea, a, .spot')) return;
+    if (isTouch() || e.target.closest('.win, .dock, .widget, .menubar, input, textarea, a, .spot')) return;
     e.preventDefault();
     ctx.innerHTML = items.map((it, i) => it === '-' ? '<hr>' : `<button role="menuitem" data-c="${i}"><span>${it[0] === 'Use Dark Mode' && document.documentElement.dataset.mode === 'dark' ? 'Use Light Mode' : it[0]}</span><kbd>${it[2]}</kbd></button>`).join('');
     ctx.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { close(); items[+b.dataset.c][1](); });
@@ -1293,10 +1485,11 @@ addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLower
   addEventListener('blur', () => wall.classList.remove('peek'));
 })();
 
-/* ---------- phone: featured work widget ---------- */
+/* ---------- phone/tablet: featured work widget (iPhone shows 4 brands, iPad all 7) ---------- */
 (function(){
-  const picks = ['samesame','fly','beep','kaanch'].map(k => WORK.findIndex(w => w.cat === k)).filter(i => i >= 0);
-  document.getElementById('featRow').innerHTML = picks.map(i => `<button aria-label="${esc(WORK[i].title)}" data-feat="${i}" style="background-image:url('${esc(WORK[i].img)}')"></button>`).join('');
+  const order = ['samesame','fly','beep','kaanch', ...Object.keys(FOLDERS).filter(k => !['samesame','fly','beep','kaanch'].includes(k))];
+  const picks = order.map(k => [k, WORK.findIndex(w => w.cat === k)]).filter(([,i]) => i >= 0);
+  document.getElementById('featRow').innerHTML = picks.map(([k,i]) => `<div class="fi"><button aria-label="${esc(WORK[i].title)}" data-feat="${i}" style="background-image:url('${esc(WORK[i].img)}')"></button><span>${esc(FOLDERS[k])}</span></div>`).join('');
   document.querySelectorAll('[data-feat]').forEach(b => b.onclick = () => { vList = WORK.map((_,i) => i); vIdx = +b.dataset.feat; showWork(); document.getElementById('viewer').classList.add('show'); });
 })();
 
@@ -1312,7 +1505,7 @@ addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLower
   desk.innerHTML = html; fillSvg(desk);
   function rnd(seed){ return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
   function place(){
-    if (innerWidth <= 760) return;
+    if (isTouch()) return;
     const W = innerWidth, H = innerHeight, IW = 124, IH = 150, PAD = 14;
     const blocks = ['#wProfile','#wClock'].map(q => document.querySelector(q).getBoundingClientRect())
       .map(r => ({ l: r.left - PAD, t: r.top - 30 - PAD, r: r.right + PAD, b: r.bottom - 30 + PAD }));
@@ -1376,7 +1569,7 @@ addEventListener('keydown', e => {
   let raf = 0, mx = null, resizing = false;
   function frame(){
     raf = 0;
-    if (mx === null || resizing || innerWidth <= 760) return;
+    if (mx === null || resizing || isTouch()) return;
     const max = Math.min(128, Math.round(base * 1.8));
     const imgs = imgsQ();
     const c = imgs.map(i => { const r = i.parentElement.getBoundingClientRect(); return r.left + r.width / 2; });
@@ -1401,7 +1594,7 @@ addEventListener('keydown', e => {
     sep.addEventListener('pointermove', mv); sep.addEventListener('pointerup', up);
   }));
   dock.querySelectorAll('.item[data-app]').forEach(b => b.addEventListener('click', () => {
-    if (reduce || innerWidth <= 760 || b.classList.contains('on')) return;
+    if (reduce || isTouch() || b.classList.contains('on')) return;
     b.classList.remove('bounce'); void b.offsetWidth; b.classList.add('bounce');
     setTimeout(() => b.classList.remove('bounce'), 1000);
   }, true));
